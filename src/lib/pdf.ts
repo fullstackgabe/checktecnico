@@ -105,12 +105,20 @@ function html(ficha: Ficha, tecnico: Tecnico, fotos: FotosPdf) {
 export async function exportarPdf(ficha: Ficha, tecnico: Tecnico, fotos: FotosPdf) {
   const conteudo = html(ficha, tecnico, fotos)
   if (Platform.OS === 'web') {
-    const win = window.open('', '_blank')
-    if (!win) throw new Error('popup bloqueado')
-    win.document.write(conteudo)
-    win.document.close()
-    win.focus()
-    setTimeout(() => win.print(), 600)
+    const iframe = document.createElement('iframe')
+    iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden'
+    document.body.appendChild(iframe)
+    const doc = iframe.contentDocument
+    if (!doc) throw new Error('não foi possível preparar o PDF')
+    doc.open()
+    doc.write(conteudo)
+    doc.close()
+    const win = iframe.contentWindow
+    setTimeout(() => {
+      win?.focus()
+      win?.print()
+      setTimeout(() => iframe.remove(), 1000)
+    }, 600)
     return
   }
   const { uri } = await Print.printToFileAsync({ html: conteudo })

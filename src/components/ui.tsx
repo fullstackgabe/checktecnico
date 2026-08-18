@@ -11,6 +11,7 @@ export function Botao({
   disabled,
   carregando,
   style,
+  textoStyle,
 }: {
   titulo: string
   onPress: () => void
@@ -18,6 +19,7 @@ export function Botao({
   disabled?: boolean
   carregando?: boolean
   style?: object
+  textoStyle?: object
 }) {
   const base =
     variante === 'primary' ? styles.btnPrimary : variante === 'danger' ? styles.btnDanger : styles.btnSecondary
@@ -28,11 +30,12 @@ export function Botao({
       disabled={disabled || carregando}
       style={[styles.btn, base, (disabled || carregando) && { opacity: 0.55 }, style]}
     >
+      <Text style={[texto, textoStyle, carregando && { opacity: 0 }]}>{titulo}</Text>
       {carregando ? (
-        <ActivityIndicator size="small" color={variante === 'secondary' ? colors.primary : '#fff'} />
-      ) : (
-        <Text style={texto}>{titulo}</Text>
-      )}
+        <View style={styles.btnSpinner}>
+          <ActivityIndicator size="small" color={variante === 'secondary' ? colors.primary : '#fff'} />
+        </View>
+      ) : null}
     </Pressable>
   )
 }
@@ -90,6 +93,7 @@ export function ToggleSimNao({ valor, onChange }: { valor: boolean | null; onCha
 
 const styles = StyleSheet.create({
   btn: { borderRadius: 10, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
+  btnSpinner: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' },
   btnPrimary: { backgroundColor: colors.primary },
   btnDanger: { backgroundColor: colors.red },
   btnSecondary: { backgroundColor: colors.primarySoft },

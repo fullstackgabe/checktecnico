@@ -1,6 +1,7 @@
 import { Platform } from 'react-native'
 import { Stack } from 'expo-router'
-import { BannerProvider } from '@/lib/banner'
+import { useFonts } from 'expo-font'
+import { Feather, MaterialCommunityIcons } from '@expo/vector-icons'
 import { colors } from '@/theme'
 
 if (Platform.OS === 'web' && typeof document !== 'undefined' && !document.getElementById('web-frame')) {
@@ -16,9 +17,7 @@ if (Platform.OS === 'web' && typeof document !== 'undefined' && !document.getEle
 }
 
 export default function Layout() {
-  return (
-    <BannerProvider>
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
-    </BannerProvider>
-  )
+  const [fontsLoaded] = useFonts({ ...MaterialCommunityIcons.font, ...Feather.font })
+  if (!fontsLoaded) return null
+  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
 }
