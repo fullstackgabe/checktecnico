@@ -54,8 +54,8 @@ export default function Login() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', padding: 20 },
   box: { width: '100%', maxWidth: 380, backgroundColor: colors.card, borderRadius: 16, padding: 22, shadowColor: '#0f172a', shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
-  logo: { fontSize: 26, fontWeight: '800', color: colors.primary, textAlign: 'center', marginBottom: 4 },
-  titulo: { fontSize: 18, fontWeight: '700', color: colors.text, textAlign: 'center', marginBottom: 16 },
+  logo: { fontSize: 26, fontWeight: '800', color: colors.primary, textAlign: 'left', marginBottom: 4 },
+  titulo: { fontSize: 18, fontWeight: '700', color: colors.text, textAlign: 'left', marginBottom: 16 },
   input: { backgroundColor: colors.inputBg, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16, color: colors.text, marginBottom: 10 },
   olho: { position: 'absolute', right: 14, top: 12 },
 })
